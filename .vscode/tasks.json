@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "${env:CSPECT}/snasm.exe",
+            "args": [
+                "-map",
+                "-next",
+                "player.s",
+                "ddma_sample.out"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "run nex",
+            "type": "shell",
+            "command": "${env:CSPECT}/CSpect.exe",
+            "args": [
+                "-w5",
+                "-zxnext",
+                "-debug",
+                "-rewind",
+                "-brk",
+                "-mmc=${workspaceFolder}\\",
+                "-map=${workspaceFolder}\\ddma_sample.out.map",
+                "${workspaceFolder}\\ddma_sample.nex"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
