@@ -1,0 +1,1 @@
+copy ddma_sample.nex c:\zx\nextsync\stuff
